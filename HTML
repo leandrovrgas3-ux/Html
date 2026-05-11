@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Lluvia de amor 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial;
+    background:linear-gradient(135deg,#0f5132,#198754,#2ecc71);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 💌 mensaje central */
+.card{
+    text-align:center;
+    color:white;
+    z-index:2;
+    position:relative;
+    padding:20px;
+}
+
+h1{
+    font-size:28px;
+}
+
+/* 💖 corazones lluvia */
+.heart{
+    position:absolute;
+    top:-10vh;
+    color:pink;
+    font-size:20px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(0) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Está lloviendo amor 💖</h1>
+    <p>Cada corazón es un pensamiento bonito para ti ✨</p>
+</div>
+
+<script>
+// 💖 lluvia de corazones
+for(let i=0;i<60;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(2+Math.random()*5)+"s";
+    h.style.fontSize=(10+Math.random()*25)+"px";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
